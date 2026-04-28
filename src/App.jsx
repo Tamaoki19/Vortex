@@ -10,10 +10,17 @@ import "./App.css";
 function App() {
   const [search, setSearch] = useState('');
   const [activeTab, setActiveTab] = useState('dash');
+  const [favorites, setFavorites] = useState([]);
 
-  const filteredGames = gamesData.filter((game) =>
-    game.title.toLowerCase().includes(search.toLowerCase())
-  );
+  const filteredGames = gamesData
+  .filter((game) => activeTab === 'dash' || (activeTab === 'favorites' && favorites.includes(game.id)))
+  .filter((game) => game.title.toLowerCase().includes(search.toLowerCase()));
+
+  const toggleFavorite = (Id) => {
+    setFavorites((prev) =>
+      prev.includes(Id) ? prev.filter((favId) => favId !== Id) : [...prev, Id]
+    );
+  };
 
   useEffect(() => {
     AOS.init({
@@ -33,7 +40,7 @@ function App() {
         <div className="vortex-content">
           <h2 className="section-title">
             {activeTab === 'dash' && 'Dashboard'}
-            {activeTab === 'games' && 'Favoritos'}
+            {activeTab === 'favorites' && 'Favoritos'}
             {activeTab === 'profile' && 'Perfil'}
           </h2>
 
@@ -46,6 +53,8 @@ function App() {
                   category={g.category}
                   banner={g.banner}
                   index={index}
+                  isFavorite={favorites.includes(g.id)}
+                  onFavorite={() => toggleFavorite(g.id)}
                 />
               ))
             ) : (

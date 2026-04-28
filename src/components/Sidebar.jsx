@@ -10,8 +10,8 @@ export function Sidebar({activeTab, setActiveTab}){
                 <div className={`nav-item ${activeTab === 'dash' ? 'active' : ''}`} onClick={() => setActiveTab('dash')}>
                     <LayoutDashboard size={20} />Dashboard
                 </div>
-                <div className={`nav-item ${activeTab === 'games' ? 'active' : ''}`} onClick={() => setActiveTab('games')}>
-                    <Gamepad2 size={20} />Meus Jogos
+                <div className={`nav-item ${activeTab === 'favorites' ? 'active' : ''}`} onClick={() => setActiveTab('favorites')}>
+                    <Gamepad2 size={20} />Meus Favoritos
                 </div>
                 <div className={`nav-item ${activeTab === 'profile' ? 'active' : ''}`} onClick={() => setActiveTab('profile')}>
                     <User size={20} />Perfil
